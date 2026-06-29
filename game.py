@@ -16,7 +16,7 @@ class GameScreen:
         self.move_right = False
         self.move_left = False
         self.bullets = []
-        self.count = 0
+        self.count = 10
 
     def handle_event(self, event):
         if self.finish:
@@ -63,14 +63,14 @@ class GameScreen:
 class Bullet:
 
     def __init__(self, player):
-        self.image = pg.Surface((100,100))
+        self.image = pg.Surface((15,15))
         self.image.fill((14, 110, 25))
         self.rect = self.image.get_rect(center = player.get_rect().center)
         self.direction = random.randint(60,120)
     
     def update(self):
-        self.rect.x += 5
-        self.rect.y -= math.tan(self.direction)*5
+        self.rect.y -= 5
+        self.rect.x += math.tan(self.direction)*5
 
     
     def draw(self, screen):
