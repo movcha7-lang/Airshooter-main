@@ -38,7 +38,7 @@ class GameScreen:
         if self.count == 10:
             self.count = 0
             for e in range(10):
-                self.bullets.append(Bullet(self.player))
+                self.bullets.append(Bullet(self.player_rect))
         self.count += 1
 
         for bullet in self.bullets:
@@ -65,7 +65,7 @@ class Bullet:
     def __init__(self, player):
         self.image = pg.Surface((15,15))
         self.image.fill((14, 110, 25))
-        self.rect = self.image.get_rect(center = player.get_rect().center)
+        self.rect = self.image.get_rect(center = player.center)
         self.direction = random.randint(60,120)
     
     def update(self):
