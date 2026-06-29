@@ -20,7 +20,7 @@ class GameScreen:
 
     def handle_event(self, event):
         if self.finish:
-            return "Menu"
+            return "Ending"
         if event.type == pg.KEYDOWN:
             if event.key == pg.K_LEFT:
                 self.move_left = True
