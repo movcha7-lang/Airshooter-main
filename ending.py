@@ -11,16 +11,8 @@ class EndScreen:
 
     def handle_event(self, event):
         if event.type == pg.MOUSEBUTTONDOWN or event.type == pg.KEYDOWN:
-            self.next_window = True
-        
-        
+            return "Menu"
+
     def handle(self):
         self.screen.fill(("#F24822"))
         self.screen.blit(self.text, self.text_rect)
-        if self.next_window:
-            return "Menu"
-        else:
-            return None
-
-
-#F24822

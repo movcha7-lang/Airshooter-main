@@ -19,7 +19,7 @@ class Coins:
         return self.font.render(f"COINS: {coins}", True, (255, 255, 255))
 
     def handle(self, coins):
-        self.update(coins)
+        self.coins = self.update(coins)
         self.screen.blit(self.coins, (25, 25))
 
 class Health:
@@ -42,3 +42,17 @@ class Health:
         if event:
             return event
         return None
+
+
+class Price:
+    def __init__(self, price):
+        self.image = pg.image.load("price.png").convert_alpha()
+        self.image = pg.transform.scale(self.image, (245, 178))
+        self.font = pg.font.Font(None, 54)
+        self.text = self.font.render(str(price), True, (0, 0, 0))
+        self.text_rect = self.text.get_rect(center=self.image.get_rect().center)
+        self.text_rect.y += 10
+        self.image.blit(self.text, self.text_rect)
+
+    def draw(self, screen, coords):
+        screen.blit(self.image, coords)

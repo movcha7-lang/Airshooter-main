@@ -1,16 +1,20 @@
 import pygame as pg
 from elements import *
 
-class InvScreen:
+class PlanesScreen:
     def __init__(self, screen, plane_images):
         self.screen = screen
         self.plane_images = plane_images
         self.planes = list(plane_images.keys())
         self.curr = 0
         self.exit_btn = Button("X", 940, 25, 30, 30, (160, 160, 230))
-        self.select_btn = Button("Обрати літак", 10, 575, 980, 110, (160, 160, 230))
 
-    def handle_event(self, event):
+    def close_btn_handle(self, event):
+        if event.type == pg.MOUSEBUTTONDOWN:
+            if self.exit_btn.rect.collidepoint(pg.mouse.get_pos()):
+                return "Menu"
+
+    def list_handle(self, event):
         if event.type == pg.KEYDOWN and len(self.planes) > 0:
             if event.key == pg.K_LEFT:
                 if not self.curr:
@@ -20,10 +24,20 @@ class InvScreen:
                 self.curr += 1
                 if self.curr == len(self.planes):
                     self.curr = 0
+
+
+class InvScreen(PlanesScreen):
+    def __init__(self, screen, plane_images):
+        super().__init__(screen, plane_images)
+        self.select_btn = Button("Обрати літак", 10, 575, 980, 110, (160, 160, 230))
+
+    def handle_event(self, event):
+        new_event = self.close_btn_handle(event)
+        if new_event:
+            return new_event
+        self.list_handle(event)
         if event.type == pg.MOUSEBUTTONDOWN:
-            if self.exit_btn.rect.collidepoint(pg.mouse.get_pos()):
-                return "Menu"
-            elif self.select_btn.rect.collidepoint(pg.mouse.get_pos()):
+            if self.select_btn.rect.collidepoint(pg.mouse.get_pos()):
                 return {"Transport": self.planes[self.curr]}
         return None
 
