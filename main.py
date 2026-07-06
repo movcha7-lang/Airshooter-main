@@ -28,7 +28,7 @@ pg.init()
 screen = pg.display.set_mode((1000,750))
 
 pg.mixer.music.load("background.mp3")
-pg.mixer.music.set_volume(0.1)
+pg.mixer.music.set_volume(0.01)
 pg.mixer.music.play(-1)
 
 COINS = Coins(screen, DATA["Coins"])
