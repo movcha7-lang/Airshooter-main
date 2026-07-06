@@ -9,7 +9,7 @@ class PlaneImage:
         self.prices = images_info["AllPlanes"]
 
         for name in images_info["AllPlanes"].keys():
-            img = pg.image.load(f"{name}.jpg").convert()
+            img = pg.image.load(f"{name}.png").convert()
             img = pg.transform.scale(img, (500, 300))
             font = pg.font.Font(None, 24)
             text = font.render(name, True, (255, 255, 255))
